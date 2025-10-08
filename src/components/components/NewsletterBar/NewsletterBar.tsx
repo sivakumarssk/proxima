@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Mail } from "lucide-react";
 
-const API = "http://localhost:5000";
+const API = "https://admin.theproxima.org";
 const ENDPOINT = `${API}/api`;
 
 export default function NewsletterBar() {

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import HeroSection from "../helpers/HeroSection";
 
-const API = "http://localhost:5000";
+const API = "https://admin.theproxima.org";
 
 export default function SponsorsPage() {
   const [formData, setFormData] = useState({
@@ -19,6 +19,17 @@ export default function SponsorsPage() {
   const [conferences, setConferences] = useState([]);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState({ t: "", c: "" });
+  const [guidelines, setGuidelines] = useState("");
+
+  // Fetch guidelines on load
+  useEffect(() => {
+    fetch(`${API}/api/guidelines`)
+      .then((res) => res.json())
+      .then((json) => {
+        if (json.success && json.data) setGuidelines(json.data.speaker);
+      })
+      .catch(() => setGuidelines(""));
+  }, []);
 
   useEffect(() => {
     fetch(`${API}/api/conferences`)
@@ -233,6 +244,25 @@ export default function SponsorsPage() {
             </form>
           </motion.div>
         </div>
+
+         <div className="overflow-hidden">
+      {/* ...existing Hero and Form code... */}
+
+      {/* Sponsorship Guidelines Section */}
+      {guidelines && (
+        <section className="py-16">
+          <div className="container px-2 lg:px- max-w-4xl">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-6">
+              Sponsorship Guidelines
+            </h2>
+            <div
+              className="prose max-w-none text-gray-700"
+              dangerouslySetInnerHTML={{ __html: guidelines }}
+            />
+          </div>
+        </section>
+      )}
+    </div>
       </section>
     </div>
   );

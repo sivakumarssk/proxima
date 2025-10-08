@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import HeroSection from "../helpers/HeroSection";
 
-const API = "http://localhost:5000";      // for images
+const API = "https://admin.theproxima.org";      // for images
 const ENDPOINT = `${API}/api`;            // for JSON
 
 const withBase = (src) => {

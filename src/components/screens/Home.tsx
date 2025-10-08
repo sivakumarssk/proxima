@@ -12,7 +12,7 @@ import TestimonialsCarousel from "../components/home/TestimonialsCarousel";
  * - ENDPOINT is used for API calls (/api)
  * - API is used to prefix image paths (no /api)
  */
-const API = "http://localhost:5000";       // for images (/uploads/..)
+const API = "https://admin.theproxima.org";       // for images (/uploads/..)
 const ENDPOINT = `${API}/api`;             // for JSON: GET /api/home
 
 // helper: prefix `${API}` for relative paths; keep http(s) as-is

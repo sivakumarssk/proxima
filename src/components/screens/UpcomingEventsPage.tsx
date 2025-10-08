@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import HeroSection from "../helpers/HeroSection";
 
-const API = "http://localhost:5000";
+const API = "https://admin.theproxima.org";
 const ENDPOINT = `${API}/api`;
 
 const withBase = (src) => (!src ? "" : /^https?:\/\//i.test(src) ? src : `${API}${src.startsWith("/") ? "" : "/"}${src}`);

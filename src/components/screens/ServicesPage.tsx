@@ -11,7 +11,7 @@ const floatAnim = {
   animate: { y: [0, -15, 0], transition: { duration: 4, repeat: Infinity, ease: "easeInOut" } },
 };
 
-const API = "http://localhost:5000";      // for images
+const API = "https://admin.theproxima.org";      // for images
 const ENDPOINT = `${API}/api`;            // for JSON
 const withBase = (src) => (!src ? "" : /^https?:\/\//i.test(src) ? src : `${API}${src.startsWith("/") ? "" : "/"}${src}`);
 
